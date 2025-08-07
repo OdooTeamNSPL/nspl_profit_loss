@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_total_cost_tree" model="ir.ui.view">
+        <field name="name">total.cost.tree</field>
+        <field name="model">total.amount.timesheet</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="project_id"/>
+                <field name="user_id" readonly="1"/>
+                <field name="cost"/>
+                <field name="description"/>
+                <field name="date"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_total_cost_form" model="ir.ui.view">
+        <field name="name">total.cost.form</field>
+        <field name="model">total.amount.timesheet</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="project_id"/>
+                        <field name="cost"/>
+                        <field name="description"/>
+                        <field name="date"/>
+                        <field name="status"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_total_cost" model="ir.actions.act_window">
+        <field name="name">Project Costs</field>
+        <field name="res_model">total.amount.timesheet</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Project Cost
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_total_cost_root" name="Profit / Loss" sequence="100" parent="project.menu_main_pm"
+              groups="nspl_profit_loss.project_user"/>
+    <menuitem id="menu_total_cost" name="Client Costs" parent="menu_total_cost_root" action="action_total_cost"
+              groups="nspl_profit_loss.project_user"/>
+
+    <record id="view_employee_expense_tree" model="ir.ui.view">
+        <field name="name">employee.expense.line.tree</field>
+        <field name="model">employee.expense.line</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="project_id"/>
+                <field name="user_id" readonly="1"/>
+                <field name="description"/>
+                <field name="date"/>
+                <field name="cost"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_external_expense" model="ir.actions.act_window">
+        <field name="name">External Expense</field>
+        <field name="res_model">employee.expense.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your External Expense
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_external_expense" name="External Expense"
+              parent="menu_total_cost_root" action="action_external_expense" sequence="20"
+              groups="nspl_profit_loss.project_user"/>
+
+</odoo>
