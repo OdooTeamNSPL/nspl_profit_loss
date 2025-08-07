@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_total_amount_timesheet,access.total.amount.timesheet,model_total_amount_timesheet,,1,1,1,1
+access_employee_expense_line,access.employee.expense.line,model_employee_expense_line,,1,1,1,1
