@@ -1,6 +1,6 @@
 {
     'name': 'Project Profit & Loss Tracker',
-    'version': '18.0',
+    'version': '19.0.1',
     'summary': """
      Provides real-time profit and loss analysis for projects by tracking revenue, timesheet costs, and external expenses, offering detailed financial insights through list, tree, and form views to support informed decision-making.
         """,
